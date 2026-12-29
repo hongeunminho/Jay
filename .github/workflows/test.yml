@@ -1,0 +1,28 @@
+name: 테스트
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: 패키지 설치
+        run: npm ci
+      - name: 입력 검사 규칙 테스트
+        run: npm run test:unit
+      - name: 테스트용 브라우저 설치
+        run: npx playwright install --with-deps chromium
+      - name: 화면 동작 테스트
+        run: npm run test:e2e
