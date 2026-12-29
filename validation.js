@@ -34,6 +34,12 @@ function getPasswordError(password) {
   return '';
 }
 
+function getPasswordConfirmError(password, confirmation) {
+  if (!confirmation) return '비밀번호를 한 번 더 입력해 주세요.';
+  if (password !== confirmation) return '비밀번호가 일치하지 않습니다.';
+  return '';
+}
+
 if (typeof module !== 'undefined') {
-  module.exports = { isValidEmail, getEmailError, getPasswordError };
+  module.exports = { isValidEmail, getEmailError, getPasswordError, getPasswordConfirmError };
 }

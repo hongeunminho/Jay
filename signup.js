@@ -1,9 +1,16 @@
 const form = document.getElementById('signup-form');
 const result = document.getElementById('result');
+const passwordInput = document.getElementById('password');
+
+const confirmField = {
+  input: document.getElementById('password-confirm'),
+  getError: (value) => getPasswordConfirmError(passwordInput.value, value),
+};
 
 const fields = [
   { input: document.getElementById('email'), getError: getEmailError },
-  { input: document.getElementById('password'), getError: getPasswordError },
+  { input: passwordInput, getError: getPasswordError },
+  confirmField,
 ];
 
 function validateField({ input, getError }) {
@@ -23,6 +30,11 @@ for (const field of fields) {
     if (field.input.getAttribute('aria-invalid') === 'true') validateField(field);
   });
 }
+
+// 확인 칸을 채운 뒤 비밀번호를 바꾸면 일치 여부도 다시 검사합니다.
+passwordInput.addEventListener('input', () => {
+  if (confirmField.input.value) validateField(confirmField);
+});
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
