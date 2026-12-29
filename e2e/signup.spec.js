@@ -21,6 +21,12 @@ test.beforeEach(async ({ page }) => {
   await page.goto(pageUrl);
 });
 
+test('연습용 페이지라는 표시가 보인다', async ({ page }) => {
+  await expect(page).toHaveTitle(/연습용/);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('연습용');
+  await expect(page.getByText('실제 가입 페이지가 아닙니다')).toBeVisible();
+});
+
 test('올바르게 입력하면 완료 문구가 나온다', async ({ page }) => {
   await fillValid(page);
   await submit(page);
