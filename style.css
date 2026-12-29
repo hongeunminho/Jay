@@ -49,6 +49,26 @@ button {
 
 button:hover { background: #0b5347; }
 
+.password-box { position: relative; }
+.password-box input { padding-right: 84px; }
+
+.toggle {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  bottom: 4px;
+  width: 72px;
+  padding: 0;
+  background: transparent;
+  color: #0f6b5c;
+  font-size: 0.9rem;
+}
+
+.toggle:hover { background: #e3efec; }
+
+/* Edge가 자체로 띄우는 보기 버튼과 겹치지 않게 숨깁니다. */
+input::-ms-reveal { display: none; }
+
 input:focus-visible, button:focus-visible { outline: 3px solid #58b5a5; outline-offset: 2px; }
 
 .error, .success { min-height: 1.5em; margin: 4px 0 0; font-size: 0.9rem; }

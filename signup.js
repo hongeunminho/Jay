@@ -36,6 +36,16 @@ passwordInput.addEventListener('input', () => {
   if (confirmField.input.value) validateField(confirmField);
 });
 
+for (const button of document.querySelectorAll('.toggle')) {
+  button.addEventListener('click', () => {
+    const input = document.getElementById(button.dataset.target);
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    button.textContent = show ? '숨기기' : '보기';
+    button.setAttribute('aria-label', `${button.dataset.label} ${button.textContent}`);
+  });
+}
+
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   result.textContent = '';
