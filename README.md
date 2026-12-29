@@ -18,3 +18,5 @@ npx playwright install chromium
 - `npm test`: 전체 테스트
 - `npm run test:unit`: 입력 검사 규칙만 (준비 과정 없이 실행 가능)
 - `npm run test:e2e`: 브라우저 화면 동작만
+
+PR을 만들거나 수정할 때, 그리고 `main`에 합쳐질 때 GitHub Actions가 전체 테스트를 자동으로 실행합니다.
